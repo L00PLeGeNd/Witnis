@@ -10,6 +10,8 @@ uvx witnis demo
 
 That indexes a packaged sample and prints a look card (callers / impact) with **no clone required**.
 
+China mirror: [Gitee · loopisme/witnis](https://gitee.com/loopisme/witnis)（与 GitHub 同步；安装仍推荐 `uvx witnis` / PyPI）。
+
 ## What grep misses
 
 On [spring-petclinic](https://github.com/spring-projects/spring-petclinic) @ `500158f`, `git grep -lw Person -- '*.java'` hits five files. None of them are `OwnerController`, `PetController`, or `VisitController` — those only talk about `Owner`.

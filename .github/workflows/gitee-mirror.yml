@@ -1,0 +1,29 @@
+# Mirror GitHub → Gitee (loopisme/witnis) for China distribution.
+# Secret: GITEE_TOKEN = Gitee private token with projects + release scopes.
+name: Gitee mirror
+
+on:
+  push:
+    branches: [master]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: gitee-mirror
+  cancel-in-progress: true
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.GITEE_TOKEN != '' }}
+    steps:
+      - name: Mirror to Gitee
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone --mirror "https://github.com/L00PLeGeNd/Witnis.git" witnis.git
+          cd witnis.git
+          git remote add gitee "https://oauth2:${GITEE_TOKEN}@gitee.com/loopisme/witnis.git"
+          git push --mirror gitee

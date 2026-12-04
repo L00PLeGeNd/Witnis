@@ -10,7 +10,8 @@ uvx witnis demo
 
 That indexes a packaged sample and prints a look card (callers / impact) with **no clone required**.
 
-China mirror: [Gitee · loopisme/witnis](https://gitee.com/loopisme/witnis)（与 GitHub 同步；安装仍推荐 `uvx witnis` / PyPI）。
+China mirror: [Gitee · loopisme/witnis](https://gitee.com/loopisme/witnis)（与 GitHub 同步；安装仍推荐 `uvx witnis` / PyPI）。  
+中文说明：[README.zh-CN.md](README.zh-CN.md)
 
 ## What grep misses
 

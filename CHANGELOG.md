@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.11.3
+
+- Packaged `uvx witnis demo` (mini_py ships in the wheel; no clone)
+- README leads with demo + one-runtime MCP; Harnis seatbelt below the fold
+- PR sticky comment leads with blast radius before the verify honesty block
+
 ## 1.11.2
 
 - PetClinic pin: `git grep Person` vs `witnis impact Person` (controllers via `Owner`); public `impact --plain` / `look` / `pr-gate` / `change-impact` / `compare` / `scene` keep those transitive Java edges instead of Direct-only or Python-only hunks

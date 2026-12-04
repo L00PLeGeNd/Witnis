@@ -355,6 +355,23 @@ def render_pr_gate_markdown(payload: dict[str, Any]) -> str:
     automation = bool(verify.get("automation_verified"))
     raw = str(verify.get("raw_state") or verify.get("state") or "")
     lines: list[str] = []
+    hop = [
+        e
+        for e in (result.get("direct") or []) + (result.get("transitive") or [])
+        if e.get("relation_type") in {"inherits", "uses_type", "calls"}
+    ]
+    direct_n = len(result.get("direct") or [])
+    transitive_n = len(result.get("transitive") or [])
+    lines.append(f"### Blast radius — {direct_n} direct, {transitive_n} transitive")
+    lines.append("")
+    if hop:
+        for e in hop[:6]:
+            lines.append(
+                f"- `{e.get('source')}` —{e.get('relation_type')}→ `{e.get('target')}`"
+            )
+    else:
+        lines.append("_No inherits / uses_type / calls edges in this range._")
+    lines.append("")
     if automation and ran:
         lines.append("## Witnis ran the tests. That is not a human review.")
         lines.append("")
@@ -379,19 +396,6 @@ def render_pr_gate_markdown(payload: dict[str, Any]) -> str:
         "_witnis-dev — coding-agent evidence. Not affiliated with Witnis AB / witnis.se._"
     )
     lines.append("")
-    hop = [
-        e
-        for e in (result.get("direct") or []) + (result.get("transitive") or [])
-        if e.get("relation_type") in {"inherits", "uses_type", "calls"}
-    ]
-    if hop:
-        lines.append("### Blast radius")
-        lines.append("")
-        for e in hop[:6]:
-            lines.append(
-                f"- `{e.get('source')}` —{e.get('relation_type')}→ `{e.get('target')}`"
-            )
-        lines.append("")
 
     if repo.get("index_stale") or counts.get("stale"):
         lines.append("### STALE index")

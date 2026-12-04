@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "witnis"
-version = "1.11.2"
-description = "witnis-dev: PR-gate evidence for coding agents (blast-radius, gated verify). Not affiliated with Witnis AB."
+version = "1.11.3"
+description = "witnis-dev: local blast radius for coding agents (index, impact, gated verify). Not affiliated with Witnis AB."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11"
@@ -52,6 +52,7 @@ where = ["src"]
 witnis = [
   "studio/*.html",
   "studio/assets/*.svg",
+  "demo/mini_py/*",
 ]
 
 [tool.pytest.ini_options]

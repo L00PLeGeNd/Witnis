@@ -5,9 +5,9 @@ Short path first. Long forms still work.
 ## First run
 
 ```bash
-pip install -e ".[dev,lsp]"
-witnis demo
-witnis look login
+uvx witnis demo
+witnis up .
+witnis look <symbol>
 ```
 
 ## Everyday

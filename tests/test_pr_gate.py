@@ -142,7 +142,9 @@ def test_pr_gate_markdown_contains_status_sections(tmp_path: Path) -> None:
     assert "executed: **0**" in md or "Commands executed: **0**" in md or "0 command" in md.lower()
     assert "automation_verified" in md.lower()
     low = md.lower()
-    assert "tests passed" not in low.split("cannot claim")[0] or "cannot claim tests passed" in low
+    blast_at = low.find("blast radius")
+    claim_at = low.find("cannot claim")
+    assert blast_at != -1 and claim_at != -1 and blast_at < claim_at
     # Headline must not read as a successful verify.
     assert not md.lstrip().startswith("# Verified")
     assert evaluate_pr_gate_exit(payload, strict=False) == 0

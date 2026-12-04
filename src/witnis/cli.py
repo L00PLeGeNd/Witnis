@@ -613,21 +613,34 @@ def up_cmd(
     look_cmd(name=symbol, db=db_path, as_json=False)
 
 
+def _packaged_demo_root() -> Path:
+    """Sample tree shipped inside the wheel (not the repo fixtures/ path)."""
+    return Path(__file__).resolve().parent / "demo" / "mini_py"
+
+
 @app.command("demo")
 def demo_cmd(
-    root: Path = typer.Argument(
-        Path("fixtures/mini_py"),
+    root: Optional[Path] = typer.Argument(
+        None,
         exists=False,
-        help="Repo/fixture to index (default: fixtures/mini_py)",
+        help="Repo/fixture to index (default: packaged mini_py demo)",
     ),
     symbol: str = typer.Option("login", "--symbol", "-s"),
     open_studio: bool = typer.Option(False, "--studio", help="Also render Studio HTML"),
 ) -> None:
     """Index a sample tree and print a look card (fast first run)."""
     db_path = Path.cwd() / ".witnis" / "demo.sqlite"
-    target = root if root.exists() else Path(__file__).resolve().parents[2] / root
+    if root is None:
+        target = _packaged_demo_root()
+    elif root.exists():
+        target = root
+    else:
+        # Editable checkout fallback: fixtures/mini_py relative to repo root.
+        target = Path(__file__).resolve().parents[2] / root
+        if not target.exists():
+            target = _packaged_demo_root()
     if not target.exists():
-        typer.echo(f"not found: {root}", err=True)
+        typer.echo(f"not found: {root or 'packaged demo'}", err=True)
         raise typer.Exit(code=1)
     typer.echo(f"index  {target}")
     stats = index_repository(target, db_path, incremental=False)

@@ -22,3 +22,8 @@ benchmarks/ground-truth/reports/
 benchmarks/ground-truth/corpora/checkouts/
 benchmarks/experiments/reports/
 .git/witnis-tmp/
+
+.tmp*
+.tmp-*.json
+.tmp-*.py
+

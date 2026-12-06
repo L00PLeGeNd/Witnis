@@ -2,6 +2,8 @@
 
 # Witnis
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/l00plegend/witnis)](https://m8ven.ai/mcp/l00plegend/witnis?s=readme)
+
 Local **blast radius** for coding agents — index a repo, see what a change touches, put the same envelope on a PR. Search name: **witnis-dev**.
 
 ```bash

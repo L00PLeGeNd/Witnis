@@ -2,6 +2,8 @@
 
 # Witnis
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/l00plegend/witnis)](https://m8ven.ai/mcp/l00plegend/witnis?s=readme)
+
 给编程 Agent 用的本地 **影响面（blast radius）**：索引仓库、看改动波及谁、把同一套证据挂到 PR。搜索名：**witnis-dev**（与 [Witnis AB](https://www.witnis.se) 无关）。
 
 ```bash
